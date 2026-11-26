@@ -1,0 +1,42 @@
+:root {
+    --record-card-container-width: 400px;
+    --record-card-container-gap: 12px;
+    --record-card-container-padding: 8px;
+    --record-card-container-background: transparent;
+}
+
+html.dark {
+    --record-card-container-background: transparent;
+}
+
+.record-card-container {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: var(--record-card-container-width);
+
+    max-height: 600px;
+
+    box-sizing: border-box;
+    gap: var(--record-card-container-gap);
+
+    padding: var(--record-card-container-padding);
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: var(--record-card-container-background);
+}
+
+.record-card-container > .record-card {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 100%;
+}
+
+@media (max-width: 480px) {
+    .record-card-container {
+        max-width: 100%;
+    }
+}

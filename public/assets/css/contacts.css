@@ -1,0 +1,44 @@
+
+/**
+ * Contacts page.
+ *
+ * @package App\Views\Contacts
+ */
+
+.contacts-page {
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.contacts-header {
+    margin-bottom: 20px;
+}
+
+.contacts-header h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.contacts-header p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.contacts-list {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--contact-card-border);
+    border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+    .contacts-page {
+        margin: 10px auto;
+        padding: 10px;
+    }
+}

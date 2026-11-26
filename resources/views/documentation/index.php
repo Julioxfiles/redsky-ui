@@ -65,10 +65,12 @@ ksort($categories);
 <div class="component-search">
 
     <input
+        class="form-control"
         type="search"
         id="component-search"
         placeholder="Search components..."
         autocomplete="off"
+
     >
 
 </div>

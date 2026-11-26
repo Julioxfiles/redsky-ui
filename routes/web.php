@@ -7,6 +7,9 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\HtmlDocumentationController;
+use App\Http\Controllers\BootstrapCardController;
+use App\Http\Controllers\ContactCardController;
+use App\Http\Controllers\RecordCardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -75,10 +78,6 @@ use RedSky\Bootstrap\Components\Button;
 use RedSky\Bootstrap\Components\Card;
 
 Route::get('/test-bootstrap', function () {
-    return Button::make([
-        'text' => 'Hola RedSky',
-        'type' => 'success'
-    ]);
     
     /*
     return Card::make([
@@ -123,3 +122,7 @@ Route::get('/test-request-instance', function () {
         'path' => $first->path(),
     ]);
 });
+
+Route::get('/BootstrapCard', [BootstrapCardController::class, 'index']);
+Route::get('/ContactCard', [ContactCardController::class, 'index']);
+Route::get('/RecordCard', [RecordCardController::class, 'index']);
