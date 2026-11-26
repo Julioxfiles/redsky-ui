@@ -1,0 +1,83 @@
+/**
+ * ToolBarItem component styles.
+ *
+ * @package RedSky\Html\Components\Navigation\ToolBarItem
+ */
+
+:root {
+    --toolbar-item-color: #444444;
+    --toolbar-item-bg: transparent;
+    --toolbar-item-hover-bg: #eeeeee;
+    --toolbar-item-active-bg: #e0e0e0;
+    --toolbar-item-disabled-opacity: 0.45;
+    --toolbar-item-border-radius: 5px;
+    --toolbar-item-padding: 8px 12px;
+    --toolbar-item-gap: 8px;
+    --toolbar-item-font-size: 14px;
+}
+
+html.dark {
+    --toolbar-item-color: #e5e5e5;
+    --toolbar-item-bg: transparent;
+    --toolbar-item-hover-bg: #353535;
+    --toolbar-item-active-bg: #444444;
+}
+
+/* Base */
+
+.toolbar-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--toolbar-item-gap);
+    padding: var(--toolbar-item-padding);
+    border: none;
+    border-radius: var(--toolbar-item-border-radius);
+    background: var(--toolbar-item-bg);
+    color: var(--toolbar-item-color);
+    font-size: var(--toolbar-item-font-size);
+    font-family: inherit;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Hover */
+
+.toolbar-item:not(:disabled):not([aria-disabled="true"]):hover {
+    background: var(--toolbar-item-hover-bg);
+}
+
+/* Active */
+
+.toolbar-item.active {
+    background: var(--toolbar-item-active-bg);
+}
+
+/* Focus */
+
+.toolbar-item:focus-visible {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}
+
+/* Disabled */
+
+.toolbar-item:disabled,
+.toolbar-item[aria-disabled="true"] {
+    opacity: var(--toolbar-item-disabled-opacity);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .toolbar-item {
+        transition: none;
+    }
+}
