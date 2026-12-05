@@ -10,6 +10,7 @@ use App\Http\Controllers\HtmlDocumentationController;
 use App\Http\Controllers\BootstrapCardController;
 use App\Http\Controllers\ContactCardController;
 use App\Http\Controllers\RecordCardController;
+use App\Http\Controllers\RentalCustomerController;
 
 /*
 |--------------------------------------------------------------------------
@@ -126,3 +127,5 @@ Route::get('/test-request-instance', function () {
 Route::get('/BootstrapCard', [BootstrapCardController::class, 'index']);
 Route::get('/ContactCard', [ContactCardController::class, 'index']);
 Route::get('/RecordCard', [RecordCardController::class, 'index']);
+
+Route::get('/rental-customers', [RentalCustomerController::class,'index']);
