@@ -1,0 +1,407 @@
+
+/**
+ * AsideMenu
+ *
+ * Styles for the RedSky hierarchical sidebar navigation.
+ *
+ * Features:
+ * - Nested navigation levels.
+ * - Expandable submenu buttons.
+ * - Active navigation states.
+ * - Optional menu item icons.
+ * - Collapsible sidebar.
+ * - Hidden sidebar mode.
+ * - Light and dark themes.
+ *
+ * @package RedSky.UI
+ * @component AsideMenu
+ */
+
+/* =========================================================
+   Theme variables
+   ========================================================= */
+
+:root {
+    --aside-menu-width: 260px;
+    --aside-menu-collapsed-width: 0px;
+
+    --aside-menu-background: #ffffff;
+    --aside-menu-color: #344054;
+    --aside-menu-border-color: #e5e7eb;
+
+    --aside-menu-item-background: transparent;
+    --aside-menu-item-hover-background: #f3f4f6;
+
+    --aside-menu-active-background: #eff6ff;
+    --aside-menu-active-color: #2563eb;
+
+    --aside-menu-active-ancestor-color: #344054;
+
+    --aside-menu-text-color: #344054;
+    --aside-menu-muted-color: #667085;
+
+    --aside-menu-focus-color: #2563eb;
+
+    --aside-menu-font-family: inherit;
+    --aside-menu-font-size: 14px;
+    --aside-menu-line-height: 1.5;
+
+    --aside-menu-item-padding-y: 9px;
+    --aside-menu-item-padding-x: 12px;
+
+    --aside-menu-item-radius: 0px;
+
+    --aside-menu-icon-size: 18px;
+    --aside-menu-icon-width: 20px;
+    --aside-menu-icon-gap: 8px;
+
+    --aside-menu-transition: 180ms ease;
+    --aside-menu-collapse-transition: 220ms ease;
+}
+
+/* =========================================================
+   Dark theme
+   ========================================================= */
+
+html.dark {
+    --aside-menu-background: #1f2937;
+    --aside-menu-color: #e5e7eb;
+    --aside-menu-border-color: #374151;
+
+    --aside-menu-item-hover-background: #374151;
+
+    --aside-menu-active-background: #263b59;
+    --aside-menu-active-color: #93c5fd;
+
+    --aside-menu-active-ancestor-color: #e5e7eb;
+
+    --aside-menu-text-color: #e5e7eb;
+    --aside-menu-muted-color: #9ca3af;
+
+    --aside-menu-focus-color: #93c5fd;
+}
+
+/* =========================================================
+   Main sidebar
+   ========================================================= */
+
+.aside-menu {
+    position: relative;
+
+    width: var(--aside-menu-width);
+    min-width: 0;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 0 0 var(--aside-menu-width);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    background: var(--aside-menu-background);
+    color: var(--aside-menu-color);
+
+    border-right: 1px solid var(--aside-menu-border-color);
+
+    font-family: var(--aside-menu-font-family);
+    font-size: var(--aside-menu-font-size);
+    line-height: var(--aside-menu-line-height);
+
+    transition:
+        width var(--aside-menu-collapse-transition),
+        flex-basis var(--aside-menu-collapse-transition),
+        min-width var(--aside-menu-collapse-transition);
+}
+
+.aside-menu,
+.aside-menu * {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   Collapsed sidebar
+   ========================================================= */
+
+.aside-menu.is-collapsed {
+    width: var(--aside-menu-collapsed-width);
+    min-width: 0;
+    flex-basis: var(--aside-menu-collapsed-width);
+
+    border-right: 0;
+}
+
+/* =========================================================
+   Hidden sidebar
+   ========================================================= */
+
+.aside-menu.is-hidden {
+    display: none;
+}
+
+/* =========================================================
+   Navigation container
+   ========================================================= */
+
+.aside-menu-navigation {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    transition: opacity var(--aside-menu-transition);
+}
+
+.aside-menu.is-collapsed .aside-menu-navigation {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =========================================================
+   Menu lists
+   ========================================================= */
+
+.aside-menu-list,
+.aside-menu-submenu {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.aside-menu-submenu {
+    padding-left: 14px;
+    margin-top: 3px;
+
+    background: transparent;
+}
+
+.aside-menu-submenu[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   Menu items
+   ========================================================= */
+
+.aside-menu-item {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 2px 0;
+    padding: 0;
+
+    list-style: none;
+
+    border-radius: var(--aside-menu-item-radius);
+
+    background: var(--aside-menu-item-background);
+
+    color: var(--aside-menu-text-color);
+}
+
+/* =========================================================
+   Links, actions and submenu toggles
+   ========================================================= */
+
+.aside-menu-link,
+.aside-menu-action,
+.aside-menu-toggle {
+    width: 100%;
+    min-height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding:
+        var(--aside-menu-item-padding-y)
+        var(--aside-menu-item-padding-x);
+
+    border: none;
+    border-radius: var(--aside-menu-item-radius);
+
+    background: transparent;
+
+    color: inherit;
+
+    font: inherit;
+    line-height: inherit;
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--aside-menu-transition),
+        color var(--aside-menu-transition);
+}
+
+.aside-menu-action,
+.aside-menu-toggle {
+    appearance: none;
+}
+
+.aside-menu-link:hover,
+.aside-menu-action:hover,
+.aside-menu-toggle:hover {
+    background: var(--aside-menu-item-hover-background);
+    color: var(--aside-menu-text-color);
+    text-decoration: none;
+}
+
+.aside-menu-link:focus-visible,
+.aside-menu-action:focus-visible,
+.aside-menu-toggle:focus-visible {
+    outline: 2px solid var(--aside-menu-focus-color);
+    outline-offset: -2px;
+}
+
+/* =========================================================
+   Menu item icons
+   ========================================================= */
+
+.aside-menu-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 var(--aside-menu-icon-width);
+
+    width: var(--aside-menu-icon-width);
+    height: var(--aside-menu-icon-size);
+
+    margin-right: var(--aside-menu-icon-gap);
+
+    color: inherit;
+}
+
+.aside-menu-icon svg {
+    display: block;
+
+    width: var(--aside-menu-icon-size);
+    height: var(--aside-menu-icon-size);
+
+    flex: 0 0 auto;
+}
+
+/* =========================================================
+   Submenu indicators
+   ========================================================= */
+
+.aside-menu-item.has-submenu > .aside-menu-toggle {
+    justify-content: flex-start;
+    gap: 0;
+}
+
+.aside-menu-item.has-submenu > .aside-menu-toggle::after {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    flex: 0 0 7px;
+
+    margin-left: auto;
+
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+
+    transform: rotate(45deg);
+
+    transition: transform var(--aside-menu-transition);
+}
+
+.aside-menu-item.has-submenu >
+.aside-menu-toggle[aria-expanded="true"]::after {
+    transform: rotate(225deg);
+}
+
+/* =========================================================
+   Active states
+   ========================================================= */
+
+.aside-menu-item.active > .aside-menu-link,
+.aside-menu-item.active > .aside-menu-action,
+.aside-menu-item.active > .aside-menu-toggle {
+    background: var(--aside-menu-active-background);
+    color: var(--aside-menu-active-color);
+
+    font-weight: 600;
+}
+
+.aside-menu-item.active-ancestor > .aside-menu-toggle {
+    color: var(--aside-menu-active-ancestor-color);
+    font-weight: 600;
+}
+
+/* =========================================================
+   Nested levels
+   ========================================================= */
+
+.aside-menu-submenu > .aside-menu-item {
+    font-size: 0.96em;
+}
+
+.aside-menu-submenu .aside-menu-submenu {
+    padding-left: 12px;
+}
+
+/* =========================================================
+   Disabled and hidden states
+   ========================================================= */
+
+.aside-menu-item[hidden] {
+    display: none !important;
+}
+
+.aside-menu-link[aria-disabled="true"],
+.aside-menu-action[disabled],
+.aside-menu-toggle[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* =========================================================
+   Scrollbar
+   ========================================================= */
+
+.aside-menu-navigation {
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--aside-menu-muted-color)
+        transparent;
+}
+
+.aside-menu-navigation::-webkit-scrollbar {
+    width: 6px;
+}
+
+.aside-menu-navigation::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.aside-menu-navigation::-webkit-scrollbar-thumb {
+    background: var(--aside-menu-muted-color);
+    border-radius: 10px;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .aside-menu {
+        width: min(var(--aside-menu-width), 85vw);
+        flex-basis: min(var(--aside-menu-width), 85vw);
+    }
+}

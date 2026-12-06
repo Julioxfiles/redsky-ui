@@ -1,0 +1,800 @@
+
+/**
+ * RedSky UI - Application Layout
+ *
+ * Compact desktop interface with responsive sizing.
+ * Small is the default desktop scale.
+ */
+
+/* =========================================================
+   Root Typography and Theme
+   ========================================================= */
+
+:root {
+    font-size: 12px;
+
+    --application-background: #f5f6f8;
+    --application-surface: #ffffff;
+    --application-surface-secondary: #f8f9fb;
+
+    --application-text: #252a34;
+    --application-text-secondary: #727987;
+
+    --application-border: #e2e5eb;
+
+    --application-primary: #f47b20;
+    --application-primary-hover: #df6812;
+
+    --application-header-height: 4rem;
+    --application-navigation-width: 15rem;
+    --application-search-width: 18.75rem;
+    --application-footer-height: 2.75rem;
+
+    --application-control-height: 2.5rem;
+    --application-control-radius: 0.4rem;
+
+    --application-floating-button-size: 3.5rem;
+
+    --application-transition: 0.2s ease;
+
+    --application-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+html.dark {
+    --application-background: #17191f;
+    --application-surface: #20232b;
+    --application-surface-secondary: #252933;
+
+    --application-text: #e8eaf0;
+    --application-text-secondary: #a0a6b4;
+
+    --application-border: #353a46;
+
+    --application-primary: #ff8a35;
+    --application-primary-hover: #ff9b50;
+
+    --application-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.20);
+}
+
+
+/* =========================================================
+   Base
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--application-background);
+    color: var(--application-text);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+}
+
+.application-layout {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background: var(--application-background);
+    color: var(--application-text);
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.application-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 0 0 var(--application-header-height);
+
+    height: var(--application-header-height);
+    padding: 0 1.5rem;
+
+    background: var(--application-surface);
+    border-bottom: 1px solid var(--application-border);
+
+    box-shadow: var(--application-shadow);
+
+    z-index: 20;
+}
+
+.application-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.application-logo {
+    color: var(--application-primary);
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+.application-name {
+    color: var(--application-text-secondary);
+    font-size: 1rem;
+}
+
+.application-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header-action-button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 3rem;
+    height: 3rem;
+
+    padding: 0;
+
+    color: var(--application-text-secondary);
+    background: transparent;
+
+    border: 0;
+    border-radius: var(--application-control-radius);
+
+    font-size: 1.1rem;
+
+    cursor: pointer;
+    transition: var(--application-transition);
+}
+
+.header-action-button:hover {
+    color: var(--application-primary);
+    background: var(--application-surface-secondary);
+}
+
+.theme-icon-dark {
+    display: none;
+}
+
+html.dark .theme-icon-light {
+    display: none;
+}
+
+html.dark .theme-icon-dark {
+    display: inline-block;
+}
+
+
+/* =========================================================
+   Tooltips
+   ========================================================= */
+
+[data-tooltip] {
+    position: relative;
+}
+
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 0.7rem);
+
+    width: max-content;
+    max-width: 18rem;
+
+    padding: 0.55rem 0.75rem;
+
+    color: #ffffff;
+    background: #292d36;
+
+    border-radius: 0.35rem;
+
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.3;
+
+    white-space: normal;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translate(-50%, -0.25rem);
+
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease,
+        visibility 0.15s ease;
+
+    z-index: 2000;
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+
+/* =========================================================
+   Font Size Control
+   ========================================================= */
+
+.font-size-control {
+    position: relative;
+}
+
+.font-size-panel {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+
+    width: 19rem;
+    padding: 1.25rem;
+
+    background: var(--application-surface);
+    border: 1px solid var(--application-border);
+    border-radius: 0.6rem;
+
+    box-shadow: var(--application-shadow);
+
+    z-index: 100;
+}
+
+.font-size-panel[hidden] {
+    display: none;
+}
+
+.font-size-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+
+    font-size: 1rem;
+}
+
+.font-size-panel-header strong {
+    color: var(--application-primary);
+}
+
+.font-size-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.font-size-slider-container input {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--application-primary);
+    cursor: pointer;
+}
+
+.font-size-small-label {
+    font-size: 0.85rem;
+}
+
+.font-size-large-label {
+    font-size: 1.35rem;
+}
+
+.font-size-panel-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+
+    margin-top: 1.25rem;
+}
+
+.font-size-panel-footer button {
+    flex: 1;
+    min-height: 2.5rem;
+
+    color: var(--application-text);
+    background: var(--application-surface-secondary);
+
+    border: 1px solid var(--application-border);
+    border-radius: var(--application-control-radius);
+
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.font-size-panel-footer button:hover {
+    color: var(--application-primary);
+    border-color: var(--application-primary);
+}
+
+
+/* =========================================================
+   Workspace
+   ========================================================= */
+
+.application-workspace {
+    display: grid;
+
+    grid-template-columns:
+        var(--application-navigation-width)
+        var(--application-search-width)
+        minmax(0, 1fr);
+
+    flex: 1;
+    min-height: 0;
+}
+
+
+/* =========================================================
+   Navigation Area
+   ========================================================= */
+
+.navigation-area {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background: var(--application-surface);
+    border-right: 1px solid var(--application-border);
+
+    overflow-y: auto;
+}
+
+.navigation-area-header {
+    padding: 1.5rem 1.5rem 1rem;
+
+    color: var(--application-text-secondary);
+
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+.navigation-menu {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.2rem;
+    padding: 0 0.8rem 1rem;
+}
+
+.navigation-item {
+    display: flex;
+    align-items: center;
+
+    gap: 0.9rem;
+
+    min-height: 3rem;
+    padding: 0 1rem;
+
+    color: var(--application-text-secondary);
+    text-decoration: none;
+
+    border-radius: var(--application-control-radius);
+
+    font-size: 1rem;
+
+    transition: var(--application-transition);
+}
+
+.navigation-item i {
+    width: 1.4rem;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.navigation-item:hover {
+    color: var(--application-text);
+    background: var(--application-surface-secondary);
+}
+
+.navigation-item.active {
+    color: var(--application-primary);
+
+    background: color-mix(
+        in srgb,
+        var(--application-primary) 12%,
+        transparent
+    );
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   Search Area
+   ========================================================= */
+
+.search-area {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background: var(--application-surface-secondary);
+    border-right: 1px solid var(--application-border);
+
+    overflow-y: auto;
+}
+
+.search-area-header {
+    padding: 1.5rem 1.5rem 1rem;
+
+    border-bottom: 1px solid var(--application-border);
+}
+
+.search-area-header h2 {
+    margin: 0;
+
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.search-area-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2rem;
+    padding: 1.5rem;
+}
+
+.search-field,
+.filter-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+}
+
+.search-field label,
+.filter-field label {
+    color: var(--application-text-secondary);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.search-field input,
+.filter-field input,
+.filter-field select {
+    width: 100%;
+    min-height: var(--application-control-height);
+
+    padding: 0 0.9rem;
+
+    color: var(--application-text);
+    background: var(--application-surface);
+
+    border: 1px solid var(--application-border);
+    border-radius: var(--application-control-radius);
+
+    outline: none;
+
+    font-family: inherit;
+    font-size: 1rem;
+
+    transition: var(--application-transition);
+}
+
+.search-field input:focus,
+.filter-field input:focus,
+.filter-field select:focus {
+    border-color: var(--application-primary);
+
+    box-shadow:
+        0 0 0 2px
+        color-mix(
+            in srgb,
+            var(--application-primary) 15%,
+            transparent
+        );
+}
+
+.search-filters {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.25rem;
+}
+
+.search-filters h3 {
+    margin: 0;
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.filter-submit-button {
+    min-height: var(--application-control-height);
+    padding: 0 1rem;
+
+    color: #ffffff;
+    background: var(--application-primary);
+
+    border: 0;
+    border-radius: var(--application-control-radius);
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: var(--application-transition);
+}
+
+.filter-submit-button:hover {
+    background: var(--application-primary-hover);
+}
+
+
+/* =========================================================
+   Content Area
+   ========================================================= */
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 2rem;
+
+    overflow-y: auto;
+}
+
+.content-area-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.content-heading h1 {
+    margin: 0 0 0.5rem;
+
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.content-description {
+    margin: 0;
+
+    color: var(--application-text-secondary);
+    font-size: 1rem;
+}
+
+.content-view-options {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.view-option-button {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 3rem;
+    height: 3rem;
+
+    color: var(--application-text-secondary);
+    background: var(--application-surface);
+
+    border: 1px solid var(--application-border);
+    border-radius: var(--application-control-radius);
+
+    font-size: 1.05rem;
+
+    cursor: pointer;
+    transition: var(--application-transition);
+}
+
+.view-option-button:hover,
+.view-option-button.active {
+    color: var(--application-primary);
+    border-color: var(--application-primary);
+}
+
+.content-body {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+.application-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex: 0 0 var(--application-footer-height);
+
+    min-height: var(--application-footer-height);
+    padding: 0 1.5rem;
+
+    color: var(--application-text-secondary);
+    background: var(--application-surface);
+
+    border-top: 1px solid var(--application-border);
+
+    font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   Floating Menu Button
+   ========================================================= */
+
+.floating-menu-container {
+    position: fixed;
+
+    right: 2rem;
+    bottom: 5.5rem;
+
+    z-index: 1000;
+}
+
+.floating-menu-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.35rem;
+
+    width: var(--application-floating-button-size);
+    height: var(--application-floating-button-size);
+
+    padding: 0;
+
+    background: var(--application-primary);
+
+    border: 0;
+    border-radius: 50%;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+    cursor: pointer;
+    transition: var(--application-transition);
+}
+
+.floating-menu-button:hover {
+    background: var(--application-primary-hover);
+    transform: translateY(-2px);
+}
+
+.floating-menu-button span {
+    display: block;
+
+    width: 1.4rem;
+    height: 2px;
+
+    background: #ffffff;
+    border-radius: 2px;
+}
+
+
+/* =========================================================
+   Medium Screens
+   ========================================================= */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+    .application-workspace {
+        grid-template-columns:
+            12rem
+            17rem
+            minmax(0, 1fr);
+    }
+
+    .content-area {
+        padding: 1.5rem;
+    }
+}
+
+
+/* =========================================================
+   Mobile
+   ========================================================= */
+
+@media (max-width: 767px) {
+    :root {
+        font-size: 15px;
+    }
+
+    .application-header {
+        padding: 0 1rem;
+    }
+
+    .application-workspace {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .navigation-area,
+    .search-area {
+        width: 100%;
+        max-height: none;
+
+        border-right: 0;
+        border-bottom: 1px solid var(--application-border);
+    }
+
+    .content-area {
+        padding: 1.5rem 1rem;
+        overflow: visible;
+    }
+
+    .content-heading h1 {
+        font-size: 1.5rem;
+    }
+
+    .header-action-button {
+        width: 2.8rem;
+        height: 2.8rem;
+    }
+
+    .application-footer {
+        padding: 0 1rem;
+    }
+
+    .floating-menu-container {
+        right: 1rem;
+        bottom: 4.5rem;
+    }
+}
+
+
+/* =========================================================
+   Small Mobile
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .application-name {
+        display: none;
+    }
+
+    .content-area-header {
+        align-items: flex-start;
+    }
+
+    .content-description {
+        max-width: 18rem;
+    }
+
+    .application-footer {
+        font-size: 0.75rem;
+    }
+
+    .font-size-panel {
+        right: -0.5rem;
+        width: min(19rem, calc(100vw - 2rem));
+    }
+}

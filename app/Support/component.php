@@ -1,9 +1,7 @@
 <?php
-
 declare(strict_types=1);
 
 use App\UI\ComponentManager;
-
 
 if (! function_exists('component')) {
 

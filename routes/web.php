@@ -11,6 +11,7 @@ use App\Http\Controllers\BootstrapCardController;
 use App\Http\Controllers\ContactCardController;
 use App\Http\Controllers\RecordCardController;
 use App\Http\Controllers\RentalCustomerController;
+use App\Http\Controllers\HomeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,9 +19,7 @@ use App\Http\Controllers\RentalCustomerController;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/home', function ($request) {
-    return 'Home OK';
-});
+Route::get('/home', [HomeController::class, 'index']);
 
 // Ruta protegida con middleware alias
 /*
