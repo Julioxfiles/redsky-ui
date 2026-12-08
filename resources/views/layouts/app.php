@@ -1,13 +1,9 @@
 <?php
-
 declare(strict_types=1);
-
 ?>
 
 <!DOCTYPE html>
-
 <html lang="en" class="dark">    
-
 <head>
     <meta charset="UTF-8">
     <meta
@@ -56,7 +52,7 @@ declare(strict_types=1);
 </head>
 
 <body>
-
+<!--
     <button
         id="theme-toggle"
         type="button"
@@ -75,8 +71,8 @@ declare(strict_types=1);
         ">
         Theme
     </button>
-
-    <div class="container">
+-->
+    <div>
 
         <?php
 

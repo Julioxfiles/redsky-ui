@@ -22,41 +22,54 @@
    ========================================================= */
 
 :root {
-    --aside-menu-width: 260px;
+    --aside-menu-width: 100%;
     --aside-menu-collapsed-width: 0px;
 
-    --aside-menu-background: #ffffff;
-    --aside-menu-color: #344054;
-    --aside-menu-border-color: #e5e7eb;
-
+    /* Backgrounds */
+    --aside-menu-background: var(--application-surface, #ffffff);
     --aside-menu-item-background: transparent;
-    --aside-menu-item-hover-background: #f3f4f6;
+    --aside-menu-item-hover-background: var(--application-surface-secondary, #f8f9fb);
+    --aside-menu-active-background: #fff1e6;
 
-    --aside-menu-active-background: #eff6ff;
-    --aside-menu-active-color: #2563eb;
+    /* Text */
+    --aside-menu-color: var(--application-text, #252a34);
+    --aside-menu-text-color: var(--application-text, #252a34);
+    --aside-menu-muted-color: var(--application-text-secondary, #727987);
 
-    --aside-menu-active-ancestor-color: #344054;
+    /* Borders */
+    --aside-menu-border-color: var(--application-border, #e2e5eb);
 
-    --aside-menu-text-color: #344054;
-    --aside-menu-muted-color: #667085;
+    /* Active item */
+    --aside-menu-active-color: var(--application-primary, #f47b20);
+    --aside-menu-active-ancestor-color: var(--application-text, #252a34);
 
-    --aside-menu-focus-color: #2563eb;
+    /* Focus */
+    --aside-menu-focus-color: var(--application-primary, #f47b20);
 
+    /* Typography */
     --aside-menu-font-family: inherit;
     --aside-menu-font-size: 14px;
     --aside-menu-line-height: 1.5;
 
+    /* Spacing */
     --aside-menu-item-padding-y: 9px;
     --aside-menu-item-padding-x: 12px;
 
     --aside-menu-item-radius: 0px;
 
+    /* Icons */
     --aside-menu-icon-size: 18px;
     --aside-menu-icon-width: 20px;
     --aside-menu-icon-gap: 8px;
 
+    /* Transitions */
     --aside-menu-transition: 180ms ease;
     --aside-menu-collapse-transition: 220ms ease;
+
+    /* Controls */
+    --aside-menu-control-size: 28px;
+    --aside-menu-control-color: var(--application-text-secondary, #727987);
+    --aside-menu-control-hover-background: var(--application-surface-secondary, #f8f9fb);
 }
 
 /* =========================================================
@@ -64,21 +77,29 @@
    ========================================================= */
 
 html.dark {
-    --aside-menu-background: #1f2937;
-    --aside-menu-color: #e5e7eb;
-    --aside-menu-border-color: #374151;
+    /* Backgrounds */
+    --aside-menu-background: var(--application-surface, #20232b);
+    --aside-menu-item-hover-background: var(--application-surface-secondary, #252933);
+    --aside-menu-active-background: #302923;
 
-    --aside-menu-item-hover-background: #374151;
+    /* Text */
+    --aside-menu-color: var(--application-text, #e8eaf0);
+    --aside-menu-text-color: var(--application-text, #e8eaf0);
+    --aside-menu-muted-color: var(--application-text-secondary, #a0a6b4);
 
-    --aside-menu-active-background: #263b59;
-    --aside-menu-active-color: #93c5fd;
+    /* Borders */
+    --aside-menu-border-color: var(--application-border, #353a46);
 
-    --aside-menu-active-ancestor-color: #e5e7eb;
+    /* Active item */
+    --aside-menu-active-color: var(--application-primary, #ff8a35);
+    --aside-menu-active-ancestor-color: var(--application-text, #e8eaf0);
 
-    --aside-menu-text-color: #e5e7eb;
-    --aside-menu-muted-color: #9ca3af;
+    /* Focus */
+    --aside-menu-focus-color: var(--application-primary, #ff8a35);
 
-    --aside-menu-focus-color: #93c5fd;
+    /* Controls */
+    --aside-menu-control-color: var(--application-text-secondary, #a0a6b4);
+    --aside-menu-control-hover-background: var(--application-surface-secondary, #252933);
 }
 
 /* =========================================================
@@ -114,6 +135,55 @@ html.dark {
         width var(--aside-menu-collapse-transition),
         flex-basis var(--aside-menu-collapse-transition),
         min-width var(--aside-menu-collapse-transition);
+}
+
+
+/* =========================================================
+   Sidebar visibility control
+   ========================================================= */
+
+.aside-menu-control {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 10;
+
+    width: var(--aside-menu-control-size);
+    height: var(--aside-menu-control-size);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: none;
+    border-radius: 4px;
+
+    background: transparent;
+    color: var(--aside-menu-control-color);
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--aside-menu-transition),
+        color var(--aside-menu-transition);
+}
+
+.aside-menu-control:hover {
+    background: var(--aside-menu-control-hover-background);
+}
+
+.aside-menu-control svg {
+    width: 16px;
+    height: 16px;
+
+    display: block;
+}
+
+.aside-menu-control:focus-visible {
+    outline: 2px solid var(--aside-menu-focus-color);
+    outline-offset: 2px;
 }
 
 .aside-menu,

@@ -1,0 +1,71 @@
+/**
+ * RedSky UI - Navigation Toggle
+ *
+ * Controls the sidebar visibility and
+ * the navigation toggle interaction.
+ *
+ * @package RedSky.UI
+ * @file navigation-toggle.css
+ */
+
+/* =========================================================
+   Application navigation visibility
+   ========================================================= */
+
+.aside-navigation-area {
+    position: relative;
+    left: auto;
+
+    transform: translateX(0);
+
+    transition: transform 220ms ease;
+}
+
+.aside-navigation-area.is-hidden {
+    position: relative;
+
+    transform: translateX(-100%);
+
+    pointer-events: none;
+}
+
+/* =========================================================
+   Toggle interaction
+   ========================================================= */
+
+.aside-navigation-toggle {
+    position: absolute;
+
+    top: 0px;
+    right: 8px;
+    height: 100%;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+/* =========================================================
+   Navigation toggle positioning
+   ========================================================= */
+
+.aside-navigation-toggle {
+    position: absolute;
+
+    right: -30px;
+
+    z-index: 30;
+
+    transition:
+        right 220ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+.aside-navigation-shell:has(.aside-navigation-area.is-hidden)
+.aside-navigation-toggle {
+    right: auto;
+    left: 2px;
+}
